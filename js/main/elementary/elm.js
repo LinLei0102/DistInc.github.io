@@ -94,7 +94,7 @@ function updateElementaryLayer() {
 	if (!tmp.elm.doGain) tmp.elm.doGain = function (auto=false) {
 		// Gains
 		if (player.options.elc && !auto) {
-			if (!confirm("Are you sure you want to do this? It will take some time for you to get back here!")) return "NO";
+			if (!confirm("您确定要这么做吗？您需要一些时间才能回到这里的！")) return "NO";
 		}
 		if (player.elementary.theory.active) {
 			player.elementary.theory.points = player.elementary.theory.points.plus(tmp.thGain?tmp.thGain:new ExpantaNum(0))
@@ -157,7 +157,7 @@ function updateElementaryTabs() {
 					player.elementary.theory.inflatons.unl = true;
 				} 
 				if (name=="foam") player.elementary.entropy.unl = true;
-				notifier.info("Unlocked "+FULL_ELM_NAMES[name]+"!")
+				notifier.info("已解锁"+FULL_ELM_NAMES[name]+"!")
 			}
 		}
 		elmTab = name;

@@ -78,7 +78,7 @@ function loadTempFeatures() {
 			res: "distance",
 			display: formatDistance,
 			reached: function() { return player.dc.unl },
-			displayName: "dark circles",
+			displayName: "黑暗圆环",
 			progress: function () {
 				if (player.options.featPerc=="logarithm") {
 					return player.distance
@@ -115,7 +115,7 @@ function loadTempFeatures() {
 			res: ["inf", "endorsements"],
 			display: showNum,
 			reached: function() { return player.inf.endorsements.gte(15) },
-			displayName: "the stadium",
+			displayName: "竞技场",
 			progress: function () {
 				return player.inf.endorsements.div(15);
 			}
@@ -126,7 +126,7 @@ function loadTempFeatures() {
 			res: ["inf", "endorsements"],
 			display: showNum,
 			reached: function() { return player.inf.endorsements.gte(21) },
-			displayName: "the pantheon",
+			displayName: "万神殿",
 			progress: function () {
 				return player.inf.endorsements.div(21);
 			}
@@ -179,7 +179,7 @@ function loadTempFeatures() {
 				new ExpantaNum(THEORY_REQ[0]),
 				new ExpantaNum(THEORY_REQ[1]),
 			],
-			specRes: [false, "EP in one run"],
+			specRes: [false, "单轮内 基本粒子"],
 			res: ["distance", "bestEP"],
 			display: [formatDistance, showNum],
 			reached: function() { return player.elementary.theory.unl },
@@ -265,7 +265,7 @@ function loadTempFeatures() {
 			name: "multiversal compressors",
 			req: function() { return new ExpantaNum(1e17) },
 			res: ['mlt', 'totalEnergy'],
-			resName: "Total Multiversal Energites",
+			resName: "多元能量总量",
 			display: showNum,
 			reached: function() { return false },
 			progress: function() {
@@ -284,7 +284,7 @@ function loadTempFeatures() {
 				new ExpantaNum("1e29"),
 			],
 			res: ["distance", function() { return player.mlt.totalEnergy }],
-			resName: ["distance", "total multiversal energies"],
+			resName: ["distance", "多元能量总量"],
 			display: [formatDistance, showNum],
 			reached: function() { return player.mlt.planck.unl },
 			progress: function () {

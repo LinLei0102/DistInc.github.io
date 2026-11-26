@@ -1,419 +1,419 @@
 const MODEBALANCES = {
 	hard: { // 1
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	aau: { // 2
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	aau_hard: { // 3
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	na: { // 4
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	na_hard: { // 5
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na: { // 6
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na_hard: { // 7
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd: { // 8
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_hard: { // 9
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_aau: { // 10
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_aau_hard: { // 11
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_na: { // 12
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_na_hard: { // 13
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na: { // 14
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_hard: { // 15
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	easy: { // 16
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	easy_hard: { // 17
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	aau_easy: { // 18
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	aau_easy_hard: { // 19
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	na_easy: { // 20
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	na_easy_hard: { // 21
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na_easy: { // 22
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na_easy_hard: { // 23
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_easy: { // 24
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_easy_hard: { // 25
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_aau_easy: { // 26
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_aau_easy_hard: { // 27
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_na_easy: { // 28
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_na_easy_hard: { // 29
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_easy: { // 30
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_easy_hard: { // 31
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	extreme: { // 32
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	aau_extreme: { // 33
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	na_extreme: { // 34
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na_extreme: { // 35
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_extreme: { // 36
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_aau_extreme: { // 37
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_na_extreme: { // 38
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_extreme: { // 39
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	easy_extreme: { // 40
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	aau_easy_extreme: { // 41
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	na_easy_extreme: { // 42
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na_easy_extreme: { // 43
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_easy_extreme: { // 44
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_aau_easy_extreme: { // 45
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_na_easy_extreme: { // 46
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_easy_extreme: { // 47
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	hikers_dream: { // 48
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	hard_hikers_dream: { // 49
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_hikers_dream: { // 50
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	aau_hard_hikers_dream: { // 51
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	na_hikers_dream: { // 52
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	na_hard_hikers_dream: { // 53
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na_hikers_dream: { // 54
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na_hard_hikers_dream: { // 55
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_hikers_dream: { // 56
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_hard_hikers_dream: { // 57
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_hikers_dream: { // 58
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_aau_hard_hikers_dream: { // 59
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_na_hikers_dream: { // 60
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_na_hard_hikers_dream: { // 61
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_hikers_dream: { // 62
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_hard_hikers_dream: { // 63
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	easy_hikers_dream: { // 64
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	easy_hard_hikers_dream: { // 65
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_easy_hikers_dream: { // 66
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	na_easy_hikers_dream: { // 67
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	na_easy_hard_hikers_dream: { // 68
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_easy_hard_hikers_dream: { // 69
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	aau_na_easy_hikers_dream: { // 70
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	aau_na_easy_hard_hikers_dream: { // 71
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	absurd_easy_hikers_dream: { // 72
-		balancing: "balanced up toendgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_easy_hard_hikers_dream: { // 73
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_easy_hikers_dream: { // 74
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	},
 	absurd_aau_easy_hard_hikers_dream: { // 75
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	absurd_na_easy_hikers_dream: { // 76
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_na_easy_hard_hikers_dream: { // 77
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_easy_hikers_dream: { // 78
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	absurd_aau_na_easy_hard_hikers_dream: { // 79
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	extreme_hikers_dream: { // 80
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	aau_extreme_hikers_dream: { // 81
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	na_extreme_hikers_dream: { // 82
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	aau_na_extreme_hikers_dream: { // 83
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	absurd_extreme_hikers_dream: { // 84
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_aau_extreme_hikers_dream: { // 85
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_na_extreme_hikers_dream: { // 86
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true,
 	},
 	absurd_aau_na_extreme_hikers_dream: { // 87
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	easy_extreme_hikers_dream: { // 88
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	aau_easy_extreme_hikers_dream: { // 89
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	na_easy_extreme_hikers_dream: { // 90
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	aau_na_easy_extreme_hikers_dream: { // 91
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	absurd_easy_extreme_hikers_dream: { // 92
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_aau_easy_extreme_hikers_dream: { // 93
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false
 	},
 	absurd_na_easy_extreme_hikers_dream: { // 94
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	absurd_aau_na_easy_extreme_hikers_dream: { // 95
-		balancing: "balanced up to first multiverse",
+		balancing: "已平衡至第一个多宇宙",
 		balanceCheck: true
 	},
 	"": { // 96
-		balancing: "balanced up to endgame",
+		balancing: "已平衡至游戏终点",
 		balanceCheck: false,
 	}
 };
 
 const MODES = {
 	hard: {
-		desc: "The game is harder & slower, with slight compensation to help you slowly grind to the end.",
+		desc: "游戏更难更慢，但有一些微弱的补偿，您需要一路缓慢刷到游戏终点。",
 		dis: ["extreme"]
 	},
 	aau: {
-		desc: "Start with all achievements unlocked.",
+		desc: "以解锁全成就的状态开始游戏。",
 	},
 	na: {
-		desc: "All unnecessary achievements are gone.",
+		desc: "并不是没有成就，而是非必须的成就全部消失。",
 	},
 	absurd: {
-		desc: "Ehehe... You'll see...",
+		desc: "啊哈哈……你懂的……(译者注：可以通过刷新游戏来退出此模式)",
 	},
 	easy: {
-		desc: "This mode is easier & faster to help you reach the end faster.",
+		desc: "游戏更简单更快，您可以更快到达游戏终点。",
 	},
 	extreme: {
-		desc: "This mode is an extension of Hard Mode that makes it even more difficult, however adds The Furnace (a new feature) to compensate for this.",
+		desc: "该模式是硬核模式的延伸，难度更高，但新增了熔炉（一项新功能）作为补偿。",
 		ext: ["hard"]
 	},
 	hikers_dream: {
-		desc: "You have to climb up a hill that gets steeper and steeper as you go (making progress slow down drastically), however there are new buffs to compensate for this steep hill.",
+		desc: "您就像在攀爬一座越来越陡峭的山峰一样(进度会随时间越来越慢)，但您同时也可以获得新的升级和效果作为补偿。",
 	},
 };
 
 const MODE_TABLE_DATA = {
-	top: [[[""],"Normal"], [["hikers_dream"],"Hiker's Dream"], [["extreme","hard"],"Extreme"], [["hikers_dream","extreme","hard"],"Extreme Dream"], [["hard"],"Hard"], [["hard","hikers_dream"],"Hard Dream"], [["absurd"],"Absurd"], [["absurd","hikers_dream"],"Absurd Dream"], [["absurd","extreme","hard"],"Absurd Extreme"], [["absurd","hikers_dream","extreme","hard"],"Absurd Extreme Dream"], [["absurd","hard"],"Absurd Hard"], [["absurd","hard","hikers_dream"],"Absurd Hard Dream"]],
-	left: [[[""],"Normal"], [["easy"],"Easy"], [["aau"],"AAU"], [["easy","aau"],"Easy AAU"], [["na"], "NA"], [["easy","na"],"Easy NA"], [["aau","na"],"AAU NA"], [["easy","na","aau"],"Easy AAU NA"]],
+	top: [[[""],"普通"], [["hikers_dream"],"旅人之梦"], [["extreme","hard"],"极限"], [["hikers_dream","extreme","hard"],"极限之梦"], [["hard"],"困难"], [["hard","hikers_dream"],"困难之梦"], [["absurd"],"荒诞"], [["absurd","hikers_dream"],"荒诞之梦"], [["absurd","extreme","hard"],"荒诞极限"], [["absurd","hikers_dream","extreme","hard"],"荒诞极限之梦"], [["absurd","hard"],"荒诞困难"], [["absurd","hard","hikers_dream"],"荒诞困难之梦"]],
+	left: [[[""],"普通"], [["easy"],"容易"], [["aau"],"全成就"], [["easy","aau"],"简单 全成就"], [["na"], "无成就"], [["easy","na"],"简单 无成就"], [["aau","na"],"全成就+无成就"], [["easy","na","aau"],"简单 全成就+无成就"]],
 }
 
 const MODE_VARS = {

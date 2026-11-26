@@ -1,6 +1,6 @@
 function updateTempTR() {
 	if (tmp.tr===undefined) tmp.tr = {};
-	tmp.tr.txt = player.tr.active ? "Bring Time back to normal." : "Reverse Time.";
+	tmp.tr.txt = player.tr.active ? "让时间恢复正常。" : "反演时间。";
 	tmp.tr.esc = new ExpantaNum(1e20);
 	cubes = player.tr.cubes;
 	if (cubes.gte(tmp.tr.esc)) cubes = cubes.cbrt().times(Math.pow(tmp.tr.esc, 2 / 3));

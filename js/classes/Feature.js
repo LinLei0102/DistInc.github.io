@@ -1,3 +1,5 @@
+// resZhSpace
+window.dispZh = function (s) { var m = {"rockets":"火箭","rocket fuel":"火箭燃料","rank":"级别","tier":"阶层","collapse":"坍缩","time reversal":"时间反演","pathogens":"病原体","dark circle":"黑暗圆环","infinity":"无限","elementary":"基本粒子","elementary particles":"基本粒子","multiverse":"多宇宙","automation":"自动化","scrap":"碎屑","scraps":"碎屑","cadavers":"残骸","knowledge":"知识","rank cheapener":"级别降价器","tier bot":"阶层机器人","hadronic challenge":"强子挑战","quantum foam":"量子泡沫","multiversal compressors":"多元压缩器","the furnace":"熔炉","skyrmions":"斯格明子","entropy":"熵","life essence":"生命精华","multiversal energy":"多元能量","dark matter":"暗物质","dark cores":"黑暗核心","time cubes":"时间方盒","intelligence":"智慧","endorsements":"认可","endorsement":"认可","scaled endorsements":"折算认可","strings":"弦","entangled strings":"纠缠弦","preons":"前子","accelerons":"加速子","inflatons":"暴胀子","hadrons":"强子","supersymmetric particles":"超对称粒子","theory points":"学说点数","purge power":"净化能量","molten bricks":"熔化砖","blue flame":"蓝焰","dc":"黑暗圆环","ascension":"飞升","stadium":"竞技场","pantheon":"万神殿","derivatives":"导数","theory":"学说","planck":"普朗克","ascension power":"飞升能量","quarks":"夸克","leptons":"轻子","fermions":"费米子","bosons":"玻色子","gluons":"胶子","strings2":"弦"}; if (typeof s !== "string") return s; var v = m[String(s).toLowerCase()]; return v === undefined ? s : v; };
 class Feature {
 	constructor(data) {
 		this.name = data.name;
@@ -49,28 +51,28 @@ class Feature {
 
 	get desc() {
 		if (this.res_amt > 1) {
-			let desc = "Reach ";
+			let desc = "到达 ";
 			if (!this.reached) {
 				for (let i = 1; i <= this.res_amt; i++) {
 					desc +=
 						this.display[i - 1](this.req[i - 1]) +
-						(this.res[i - 1] == "distance" ? "" : (" "+this.dispAmt(i)));
-					if (i == this.res_amt - 1) desc += ", and ";
-					else if (i < this.res_amt - 1) desc += ", ";
+						(this.res[i - 1] == "distance" ? "" : (" " + window.dispZh(this.dispAmt(i))));
+					if (i == this.res_amt - 1) desc += "，以及 ";
+					else if (i < this.res_amt - 1) desc += "、";
 				}
 				desc +=
-					" to unlock " + this.disp + " (" + showNum(new ExpantaNum(this.progress() || 0).times(100)) + "%)";
+					" 以解锁 " + window.dispZh(this.disp) + " (" + showNum(new ExpantaNum(this.progress() || 0).times(100)) + "%)";
 				return desc;
 			} else return "";
 		} else {
 			return this.reached
 				? ""
-				: "Reach " +
+				: "到达 " +
 						this.display(this.req()) +
 						" " +
-						(this.res == "distance" ? "" : ((this.name == 'multiversal compressors') ? this.resName : this.dispAmt())) +
-						" to unlock " +
-						this.disp +
+						(this.res == "distance" ? "" : (window.dispZh(((this.name == 'multiversal compressors') ? this.resName : this.dispAmt())) + " ")) +
+						"以解锁 " +
+						window.dispZh(this.disp) +
 						" (" +
 						showNum(new ExpantaNum(this.progress() || 0).times(100)) +
 						"%)";

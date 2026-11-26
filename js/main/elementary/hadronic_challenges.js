@@ -1,3 +1,15 @@
+if (!window.__enc) {
+  window.__enc = function (s) {
+    var b = new TextEncoder().encode(String(s)), o = "", C = 0x8000;
+    for (var i = 0; i < b.length; i += C) o += String.fromCharCode.apply(null, b.subarray(i, i + C));
+    return window.btoa(o);
+  };
+  window.__dec = function (s) {
+    var bin = window.atob(String(s)), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(u);
+  };
+}
 function updateTempHC() {
 	if (!tmp.elm.hc) tmp.elm.hc = {}
 	tmp.elm.hc.currScore = getProjectedHadronicScore()
@@ -26,7 +38,7 @@ function updateTempHC() {
 }
 
 function clearHCData() {
-	if (!confirm("Are you sure you want to reset your Hadronic Challenge inputs?")) return;
+	if (!confirm("你确定要重置强子挑战的输入吗？")) return;
 	updateHCSelectorInputs(true);
 }
 
@@ -147,7 +159,7 @@ function updateHCSelector(name) {
 			player.elementary.hc.selectors[name] = num
 			el.el.value = disp(num, 8, 3, 10)
 		} catch(e) {
-			notifier.warn("Improper Hadronic Challenge input")
+			notifier.warn("强子挑战项目输入错误")
 			console.log(e)
 			return;
 		}
@@ -190,12 +202,12 @@ function startHC() {
 	let mltMode = tmp.elm.hc.mltMode;
 	if (player.elementary.hc.active) {
 		if (canCompleteHC()) player.elementary.hc.best = player.elementary.hc.best.max(getProjectedHadronicScore())
-		else if (player.options.hcc) if (!confirm("Are you sure you want to exit the challenge early?")) return
+		else if (player.options.hcc) if (!confirm("你确定要提前退出挑战吗？")) return
 	} else if (getProjectedHadronicScore().lte(0)) {
-		alert("You cannot start a Hadronic Challenge with a Projected Hadronic Score of 0!")
+		alert("您无法在预计强子分数为0的情况下开始强子挑战！")
 		return
 	} else if (player.elementary.theory.active) {
-		alert("You cannot start a Hadronic Challenge while in a Theoriverse run!")
+		alert("在学说宇宙运行期间无法开始强子挑战！")
 		return
 	}
 	player.elementary.hc.active = !player.elementary.hc.active
@@ -248,22 +260,22 @@ function claimHadronEff() {
 }
 
 function exportHC() {
-	let data = btoa(JSON.stringify(player.elementary.hc.selectors))
-	notifier.info("Hadronic Challenge data exported!")
+	let data = window.__enc(JSON.stringify(player.elementary.hc.selectors))
+	notifier.info("强子挑战数据已导出！")
 	copyToClipboard(data)
 }
 
 function importHC() {
 	if (player.elementary.hc.active) {
-		notifier.warn("You cannot import a Hadronic Challenge while in one!")
+		notifier.warn("退出强子挑战后才可以使用导入功能！")
 		return;
 	}
-	let toImport = prompt("Paste Hadronic Challenge data here.")
+	let toImport = prompt("在此处强子挑战数据。")
 	try {
-		let data = JSON.parse(atob(toImport))
+		let data = JSON.parse(window.__dec(toImport))
 		for (let d in data) if (checkFunc(HC_DATA[d][3])) player.elementary.hc.selectors[d] = data[d];
 		updateHCSelectorInputs()
 	} catch(e) {
-		notifier.warn("Invalid Hadronic Challenge data!")
+		notifier.warn("强子挑战数据无法识别！")
 	}
 }

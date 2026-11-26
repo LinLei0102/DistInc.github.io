@@ -1,3 +1,5 @@
+window.dervZh = function (n) { var m = {"distance":"距离","velocity":"速度","acceleration":"加速度","jerk":"加加速度","snap":"加加加速度","crackle":"四阶导数","pop":"五阶导数","lock":"六阶导数","drop":"七阶导数","shot":"八阶导数","put":"九阶导数"}; return m[n] || capitalFirst(n); };
+window.autoZh = function (n) { var k = String(n).toLowerCase().replace(/[\s_-]/g, ""); var m = {"furnace":"熔炉","pathogens":"病原体","cores":"黑暗核心","robots":"机器人","infinityupgrades":"无限升级","endorsements":"认可","perks":"特权","enlightenments":"启蒙","spectralgems":"光谱宝石","derivativeboosts":"导数提升","elementaries":"基本粒子","photonupgrades":"光子升级","gluonupgrades":"胶子升级","treeupgrades":"学说树升级","theoriverse":"学说宇宙","theoreticalboosters":"学说增强器","foamunlocks":"泡沫解锁","entropy":"熵","entropyupgrades":"熵升级","pionfield":"π介子场","spinorfield":"旋量场","multiverseruns":"多宇宙重置","multiversalquilt":"多元织物","magma":"岩浆","plasma":"等离子体","all":"全部"}; return m[k] || n; };
 var newsTimeouts = []
 
 function updateTemp() {
@@ -54,16 +56,16 @@ function setupHTML() {
 	for (let i=0;i<Object.keys(RANK_DESCS).length;i++) {
 		let ranks = Object.keys(RANK_DESCS)[i]
 		table += "<div id='rankReward"+ranks+"' class='rtReward'>"
-		table += "Rank "+showNum(parseInt(ranks)+1)+": "+(RANK_DESCS[ranks][0].toUpperCase() + RANK_DESCS[ranks].slice(1))
-		if (window["rank"+ranks+"Eff"]) table += "<br>Currently: <b><span id='rankEff"+ranks+"'></span></b>x"
+		table += "级别"+showNum(parseInt(ranks)+1)+": "+(RANK_DESCS[ranks][0].toUpperCase() + RANK_DESCS[ranks].slice(1))
+		if (window["rank"+ranks+"Eff"]) table += "<br>当前：<b><span id='rankEff"+ranks+"'></span></b>x"
 		table += "</div>"
 	}
 	table += "</div><div class='flexContainer'>"
 	for (let i=0;i<Object.keys(TIER_DESCS).length;i++) {
 		let tiers = Object.keys(TIER_DESCS)[i]
 		table += "<div id='tierReward"+tiers+"' class='rtReward'>"
-		table += "Tier "+showNum(parseInt(tiers)+1)+": "+(TIER_DESCS[tiers][0].toUpperCase() + TIER_DESCS[tiers].slice(1))
-		if (window["tier"+tiers+"Eff"]) table += "<br>Currently: <b><span id='tierEff"+tiers+"'></span></b>x"
+		table += "阶层"+showNum(parseInt(tiers)+1)+": "+(TIER_DESCS[tiers][0].toUpperCase() + TIER_DESCS[tiers].slice(1))
+		if (window["tier"+tiers+"Eff"]) table += "<br>当前：<b><span id='tierEff"+tiers+"'></span></b>x"
 		table += "</div>"
 	}
 	table += "</div></div>"
@@ -134,7 +136,7 @@ function setupHTML() {
 				id +
 				"&quot;)' onclick='tmp.inf.upgs.buy(&quot;" +
 				id +
-				"&quot;)'>inf" +
+				"&quot;)'>无限" +
 				id +
 				"</button></td>";
 		}
@@ -152,15 +154,15 @@ function setupHTML() {
 			Object.keys(AUTOMATORS)[i] +
 			"' class='automator' style='border-color: "+AUTOMATOR_BORDER[Object.keys(AUTOMATORS)[i]]+";'>" +
 			"<label for='automator-" + Object.keys(AUTOMATORS)[i] + "'>" +
-			(dp.includes("auto") || dp.includes("Auto") ? dp : "Auto-" + dp) +
+			(dp.includes("auto") || dp.includes("Auto") ? dp : "自动" + window.autoZh(dp)) +
 			"</label>" +
-			": <input id='automator-" +
+			"：<input id='automator-" +
 			Object.keys(AUTOMATORS)[i] +
 			"' type='checkbox'></input><br>";
 		let name = Object.keys(AUTOMATORS)[i]
 		if (AUTOMATOR_X[name]!==undefined) {
 			if (AUTOMATOR_X[name]>=1) {
-				autos += "<button class='btn tb rckt' onclick='toggleAutoMode(&quot;"+name+"&quot;)'>Mode: <span id='autoMode"+name+"' style='color: black;'>"+AUTOMATOR_MODES[name][0]+"</span></button><br>"
+				autos += "<button class='btn tb rckt' onclick='toggleAutoMode(&quot;"+name+"&quot;)'>模式：<span id='autoMode"+name+"' style='color: black;'>"+window.autoModeZh(AUTOMATOR_MODES[name][0])+"</span></button><br>"
 			}
 			if (AUTOMATOR_X[name]>=2) {
 				autos += "<br><input type='number' id='autoTxt"+name+"' onchange='updateAutoTxt(&quot;"+name+"&quot;)' style='color: black;'></input><br>"
@@ -177,7 +179,7 @@ function setupHTML() {
 			if (AUTOMATOR_X[name]>=1) {
 				let btn = new Element("autoMode"+name)
 				if (!player.autoModes[name]) player.autoModes[name] = AUTOMATOR_MODES[name][0]
-				btn.setTxt(player.autoModes[name])
+				btn.setTxt(window.autoModeZh(player.autoModes[name]))
 			}
 			if (AUTOMATOR_X[name]>=2) {
 				let field = new Element("autoTxt"+name)
@@ -193,12 +195,12 @@ function setupHTML() {
 	let de = DERV_MLT_2;
 	for (let i = 0; i < de.length; i++) {
 		let name = de[i];
-		let suffix = i == 0 ? "" : "/s" + (i == 1 ? "" : "<sup>" + i + "</sup>");
+		let suffix = i == 0 ? "" : "/秒" + (i == 1 ? "" : "<sup>" + i + "</sup>");
 		data +=
 			"<div id='dervDiv" +
 			name +
 			"' style='display: none;'><b>" +
-			capitalFirst(name) +
+			window.dervZh(name) +
 			"</b>: <span id='derv" +
 			name +
 			"'></span>" +
@@ -219,44 +221,44 @@ function setupHTML() {
 			col +
 			"Upg1' class='btn locked' onclick='tmp.elm.bos.buy(&quot;" +
 			col +
-			"&quot;, 1)'>Double gain of the anti version of this colour.<br>Level: <span id='" +
+			"&quot;, 1)'>此颜色的反色版本获取翻倍。<br>等级：<span id='" +
 			col +
-			"Lvl1'></span><br>Currently: <span id='" +
+			"Lvl1'></span><br>当前：<span id='" +
 			col +
-			"Eff1'></span>x<br>Cost: <span id='" +
+			"Eff1'></span>x<br>花费：<span id='" +
 			col +
-			"Cost1'></span> of these Gluons.</button></td>";
+			"Cost1'></span> 个这样的胶子。</button></td>";
 		data +=
 			"<tr><td><button id='" +
 			col +
 			"Upg2' class='btn locked' onclick='tmp.elm.bos.buy(&quot;" +
 			col +
-			"&quot;, 2)'>Increase Quark & Lepton gain by " +
+			"&quot;, 2)'>将夸克和轻子的获取量增加 " +
 			showNum(10) +
-			"%.<br>Level: <span id='" +
+			"%.<br>等级：<span id='" +
 			col +
-			"Lvl2'></span><br>Currently: <span id='" +
+			"Lvl2'></span><br>当前：<span id='" +
 			col +
-			"Eff2'></span>x<br>Cost: <span id='" +
+			"Eff2'></span>x<br>花费：<span id='" +
 			col +
-			"Cost2'></span> of these Gluons.</button></td>";
+			"Cost2'></span> 个这样的胶子。</button></td>";
 		data +=
 			"<td id='glu"+col+"3'><button id='" +
 			col +
 			"Upg3' class='btn locked' onclick='buyGluon3(&quot;" +
 			col +
-			"&quot;)'>Get ten free Theory Points.<br>Level: <span id='" +
+			"&quot;)'>免费获得十点学说点数。<br>等级：<span id='" +
 			col +
-			"Lvl3'></span><br>Total: +<span id='" +
+			"Lvl3'></span><br>总计：+<span id='" +
 			col +
-			"Eff3'></span><br>Cost: <span id='" +
+			"Eff3'></span><br>花费：<span id='" +
 			col +
-			"Cost3'></span> of these Gluons.</button></td></tr>";
+			"Cost3'></span> 个这样的胶子。</button></td></tr>";
 		tbl.setHTML(data);
 	}
 	
 	// Hadronic Challenge
-	new Element("mltHC").setHTML("<b>WARNING: STARTING A HADRONIC CHALLENGE WITH ANY OF THESE SELECTORS WILL FORCE A MULTIVERSE RESET!</b><br>");
+	new Element("mltHC").setHTML("<b>警告：用这些选择器中的任何一个开始强子挑战，都会强制进行一次多宇宙重置！</b><br>");
 	let len = Object.keys(HC_DATA).length
 	for (let i=0;i<len;i++) {
 		let name = Object.keys(HC_DATA)[i]
@@ -265,8 +267,8 @@ function setupHTML() {
 		let el;
 		el = new Element(tab+"HC")
 		
-		let html = "<br><span id='hcSelectorSpan"+name+"'><span id='hcSelectorTitle"+name+"'>"+HC_TITLE[name]+"</span>: <input id='hcSelector"+name+"' style='color: black;' type='"+data[0]+"' onchange='updateHCSelector(&quot;"+name+"&quot;)' "+(data[0]=="range"?("min='"+checkFunc(data[1][0])+"' max='"+checkFunc(data[1][1])+"'"):"")+"></input>"+(HC_CHALLS.includes(name)?("<span id='hcChall"+name+"'><b>(hover for info)</b></span>"):"")
-		if (HC_EXTREME_CHALLS.includes(name)) html += "<span id='hcExtrChall"+name+"'><b>(hover for info)</b></span>"
+		let html = "<span id='hcSelectorSpan"+name+"'><br><span id='hcSelectorTitle"+name+"'>"+HC_TITLE[name]+"</span>: <input id='hcSelector"+name+"' style='color: black;' type='"+data[0]+"' onchange='updateHCSelector(&quot;"+name+"&quot;)' "+(data[0]=="range"?("min='"+checkFunc(data[1][0])+"' max='"+checkFunc(data[1][1])+"'"):"")+"></input>"+(HC_CHALLS.includes(name)?("<span id='hcChall"+name+"'><b>(悬停查看信息)</b></span>"):"")
+		if (HC_EXTREME_CHALLS.includes(name)) html += "<span id='hcExtrChall"+name+"'><b>(悬停查看信息)</b></span>"
 		html += "<br>"
 		if (data[0]=="range") html += "<span id='hcCurrent"+name+"'></span><br>"
 		html += "</span>"
@@ -294,7 +296,7 @@ function setupHTML() {
 	
 	// Main Link
 	let span = new Element("linkToGame")
-	span.setHTML((betaID==""&&!window.location.href.includes(correctLink))?"Please migrate to <a href='http://"+correctLink+"/DistInc.github.io/main.html'>"+correctLink+"</a><br>":"")
+	span.setHTML((betaID==""&&!window.location.href.includes(correctLink))?"原版游戏地址：<a href='http://"+correctLink+"/DistInc.github.io/main.html'>"+correctLink+"</a><br>":"")
 	
 	// Element Setup
 	tmp.el = {}
@@ -307,7 +309,7 @@ function setupHTML() {
 
 function updateBeforeTick() {
 	updateTemp();
-	let ticks = VIS_UPDS[player.options.visUpd]
+	let ticks = VIS_UPDS[player.options.visUpd] || 1
 	if (visUpdTicks>=ticks) {
 		updateHTML();
 		checkNaN();
@@ -431,7 +433,7 @@ function getNews() {
 	);
 	
 	let txt = "";
-	if (possible.length == 0) txt = "Sorry, we are out of news for the day... try again later?";
+	if (possible.length == 0) txt = "抱歉，目前没有什么新闻……之后再来看看吧？";
 	else if (possible.length == 1) txt = possible[0][0];
 	else {
 		let n = Math.floor(Math.random() * possible.length);

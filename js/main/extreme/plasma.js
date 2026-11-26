@@ -75,18 +75,18 @@ const PLASMA_BOOSTS = {
 	cols: 3,
 	1: {
 		type: "plasmic",
-		desc: "The Extreme mode nerf to Foam gain starts later.",
+		desc: "极限模式对泡沫获取量的减成延迟出现。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { 
 			let eff = amt.plus(1).log10().times(tmp.fn.pl.exp).plus(1).pow(3);
 			if (tmp.fn.pl.boosts[11]) eff = eff.pow(tmp.fn.pl.boosts[11]);
 			return eff;
 		},
-		effD: function(e) { return showNum(e)+"x later" },
+		effD: function(e) { return showNum(e)+"倍之后" },
 	},
 	2: {
 		type: "gleaming",
-		desc: "Boost the Plasma Exponent.",
+		desc: "增加等离子体的指数。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { 
 			let eff = amt.plus(1).log10().sqrt().div(2).plus(1);
@@ -97,25 +97,25 @@ const PLASMA_BOOSTS = {
 	},
 	3: {
 		type: "plasmic",
-		desc: "All Pion/Spinor Upgrades are stronger.",
+		desc: "所有π介子和旋量的升级效果变得更好。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { return ExpantaNum.sub(1.5, ExpantaNum.div(1, amt.plus(1).log10().plus(1).log10().plus(1).pow(2))) },
-		effD: function(e) { return showNum(e.sub(1).times(100))+"% stronger" },
+		effD: function(e) { return showNum(e.sub(1).times(100))+"%强化" },
 	},
 	4: {
 		type: "gleaming",
-		desc: "Make all Rank Cheapener cost scalings start later.",
+		desc: "使所有类型折算的级别降价器延迟出现。",
 		baseEff: new ExpantaNum(0),
 		eff: function(amt) { 
 			let eff = amt.plus(1).log10().plus(1).log10().times(250);
 			if (tmp.fn.pl.boosts[11]) eff = eff.times(tmp.fn.pl.boosts[11]);
 			return eff;
 		},
-		effD: function(e) { return showNum(e)+" later" },
+		effD: function(e) { return "延后 " + showNum(e) },
 	},
 	5: {
 		type: "plasmic",
-		desc: "Boost Pion/Spinor gain.",
+		desc: "增加π介子和旋量的获取量。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { 
 			let mult = amt.plus(1).root(10);
@@ -126,49 +126,49 @@ const PLASMA_BOOSTS = {
 	},
 	6: {
 		type: "gleaming",
-		desc: "Multiply the Derivative Boost Base.",
+		desc: "使导数提升的基础值变为某个数值的倍率。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { return amt.plus(1).pow(1e4) },
 		effD: function(e) { return showNum(e)+"x" },
 	},
 	7: {
 		type: "plasmic",
-		desc: "EFU1 & EFU3 use stronger multipliers.",
+		desc: "使强化熔炉升级 1和强化熔炉升级 3的倍率变得更多。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { return amt.plus(1).root(200) },
 		effD: function(e) { return showNum(e)+"x" },
 	},
 	8: {
 		type: "gleaming",
-		desc: "EFU13's first effect & Skyrmion gain are buffed.",
+		desc: "使强化熔炉升级 13的第一个效果变得更好，增加斯格明子的获取量。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { return amt.plus(1).log10().plus(1).log10().plus(1).sqrt() },
 		effD: function(e) { return showNum(e)+"x" },
 	},
 	9: {
 		type: "plasmic",
-		desc: "All previous Plasmic & Gleaming Boosts use their respective resource more effectively.",
+		desc: "使之前的等离子和闪光升级更有效地利用相对应的资源。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { return amt.plus(1).times(10).slog(10).div(1.75).plus(1) },
 		effD: function(e) { return "+"+showNum(e.sub(1).times(100))+"%" },
 	},
 	10: {
 		type: "gleaming",
-		desc: "The Magma cost increases slower.",
+		desc: "岩浆的花费提升速度减少。",
 		baseEff: new ExpantaNum(0),
 		eff: function(amt) { return ExpantaNum.sub(0.95, ExpantaNum.div(0.95, amt.plus(1).log10().plus(1).log10().div(2).plus(1))) },
-		effD: function(e) { return showNum(e.times(100))+"% slower" },
+		effD: function(e) { return showNum(e.times(100))+"%延迟" },
 	},
 	11: {
 		type: "plasmic",
-		desc: "The first Plasmic Boost and the first two Gleaming Boosts are stronger based on your Best Entropy.",
+		desc: "根据最高熵数值，使第一个等离子升级和前两个闪光升级的效果变得更好。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { return amt.plus(1).log10().times(player.elementary.entropy.best.plus(1)).plus(1).log10().div(10).plus(1) },
-		effD: function(e) { return showNum(e.sub(1).times(100))+"% stronger" },
+		effD: function(e) { return showNum(e.sub(1).times(100))+"%强化" },
 	},
 	12: {
 		type: "gleaming",
-		desc: "Multiversal Energy boosts the Plasma exponent.",
+		desc: "根据多元能量数值，增加等离子体的指数。",
 		baseEff: new ExpantaNum(1),
 		eff: function(amt) { return player.mlt.energy.times(amt.plus(1).log10()).plus(1).log10().cbrt().plus(1) },
 		effD: function(e) { return showNum(e)+"x" },

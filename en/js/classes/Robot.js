@@ -1,3 +1,4 @@
+window.robotZh = function (n) { var m = {"none":"无","rankbot":"级别机器人","rankCheapbot":"级别降价器机器人","tierbot":"阶层机器人","fuelbot":"燃料机器人"}; return m[n] || n; };
 class Robot {
 	constructor(name, fl) {
 		this.name = name;
@@ -42,20 +43,10 @@ class Robot {
 	}
 
 	get btnTxt() {
-		if (!this.unl)
-			return (
-				"Purchase the " +
-				capitalFirst(this.name == "rankCheapbot" ? "Rank Cheapener-bot" : this.name) +
-				" for " +
-				showNum(ROBOT_REQS[this.name]) +
-				" scraps."
-			);
-		if (this.tabOpen) return "Close up this robot.";
-		return (
-			"Open up " +
-			capitalFirst(this.name == "rankCheapbot" ? "Rank Cheapener-bot" : this.name) +
-			" for improvements."
-		);
+		var nm = window.robotZh(this.name);
+		if (!this.unl) return "花费 " + showNum(ROBOT_REQS[this.name]) + " 碎屑来购买" + nm + "。";
+		if (this.tabOpen) return "关闭此机器人。";
+		return "打开 " + nm + " 进行改造。";
 	}
 
 	btn() {

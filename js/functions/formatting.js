@@ -95,7 +95,7 @@ function formatDistance(x, fc=multiverseCapped()) {
 			return "???宇宙"
 		}
 		if (DISTANCE_TYPES[name]=="log") return showNum(x.log10().div(val.log10())) + " " + window.unitName("dist", name); 
-		return showNum(x.div(val)) + " " + window.unitName(kindOfName(name), name);
+		return showNum(x.div(val)) + " " + window.unitName("dist", name);
 	}
 }
 
@@ -113,7 +113,7 @@ function formatTime(x) {
 		let name = Object.keys(TIMES)[i];
 		let val = TIMES[name];
 		if (x.lt(val) && i > 0) continue;
-		return showNum(x.div(val)) + " " + window.unitName(kindOfName(name), name);
+		return showNum(x.div(val)) + " " + window.unitName("time", name);
 	}
 }
 

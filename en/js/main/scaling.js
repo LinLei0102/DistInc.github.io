@@ -1,3 +1,4 @@
+window.scaleZh = function (k) { var m = {"scaled":"折算","superscaled":"超级折算","hyper":"究级折算","atomic":"原子","omega":"Ω"}; return m[k] || capitalFirst(k); };
 function scalingActive(name, amt, type) {
 	amt = new ExpantaNum(amt);
 	return amt.gte(getScalingStart(type, name));
@@ -9,7 +10,7 @@ function getScalingName(name, x=0) {
 	let amt = SCALING_RES[name](x);
 	for (let n = cap - 1; n >= 0; n--) {
 		if (scalingActive(name, amt, Object.keys(SCALING_STARTS)[n]))
-			return capitalFirst(Object.keys(SCALING_STARTS)[n]) + " ";
+			return window.scaleZh(Object.keys(SCALING_STARTS)[n]) + " ";
 	}
 	return current;
 }

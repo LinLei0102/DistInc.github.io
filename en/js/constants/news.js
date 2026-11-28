@@ -3,232 +3,232 @@ var eheheResetAmt = 0;
 var eheheResetReq = 1000;
 var ehehe = function() { 
 	eheheTimes+=eheheResetAmt+1;
-	if (eheheTimes>=eheheResetReq) return 'EHEHE '+eheheTimes+': Copy paste the following to prestige: console.log(ehehePrestige())'
-	else return 'EHEHE '+eheheTimes+': Copy paste the following into the console and press enter: console.log(ehehe())' 
+	if (eheheTimes>=eheheResetReq) return '啊哈哈 '+eheheTimes+'：将冒号后的所有内容复制到控制台并回车可以进行啊哈哈转生：console.log(ehehePrestige())'
+	else return '啊哈哈 '+eheheTimes+'：将冒号后的所有内容复制到控制台并回车：console.log(ehehe())' 
 }
 var ehehePrestige = function() {
-	if (eheheTimes<eheheResetReq) return "NOT ENOUGH EHEHE, YOU NEED "+eheheResetReq;
+	if (eheheTimes<eheheResetReq) return "EHEHE 不够，你需要 "+eheheResetReq;
 	else {
 		eheheTimes = 0
 		eheheResetReq = Math.round(eheheResetReq*1.2);
 		eheheResetAmt++;
-		return "EHEHE PRESTIGE POINTS: "+eheheResetAmt+": Multiply EHEHE gain by "+(eheheResetAmt+1)+" (copy paste the following into the console: console.log(ehehe()))"
+		return "啊哈哈转生点数："+eheheResetAmt+"，可使啊哈哈获取量变为 "+(eheheResetAmt+1)+" 倍(将冒号后的所有内容复制到控制台并回车：console.log(ehehe()))"
 	}
 }
 const NEWS_DATA = {
 	// No Conditions
-	m1: ["Welcome to the truest of travels."],
-	m2: ["We of the news ticker committee say hi."],
-	m3: ["Accelerate from here to the end of the universe."],
-	m4: ["Maximum Velocity is the scourge of the multiverse."],
-	m5: ["Cancer notation has been kept away for now..."],
-	m6: ["Try to win without achievements"],
-	m7: ["You have probably ran over at least 1 snail so far on your journey"],
-	m8: ["If you want to be cursed, try Engineering Notation"],
-	m9: ["There is no True Infinity here"],
-	m10: ["Try a byte of binary notation!"],
-	m11: ["Pentation is for the weak"],
-	m12: ["If you can see this, you are officially Canadian"],
-	m13: ["5 lighthours until the update"],
-	m14: ["You should try Absurd Mode, you might have fun"],
-	m15: ["Never gonna give you down, never gonna let you up - Ack Ristley"],
-	m16: ["We report that there is a very fast man Naruto-running towards Area 51, but 5 months too late"],
-	m17: ["This game was inspired by Antimatter Dimensions by Hevipelle (and its mods, especially NG+++)"],
-	m18: ["Offline progression is weak here, but only because we don't want you to leave :("],
-	m19: ["People say that this is unbalanced, but really it's just that all the other games are too balanced."],
-	m20: ["The mysterious virus of Corvid Twenty has been dealt with (at least for now)"],
-	m21: ["Why progress when you can revert back to square one?"],
-	m22: ["The high gods are looking down at you (or up, maybe you're further than I thought)"],
-	m23: ["If I'm not mistaken, the current date is "+new Date().toISOString().substring(0, 10)+"."],
-	m24: ["Egg is the next mechanic"],
-	m25: ["This game doesn't lag, your eyeballs are just too dilated."],
-	m26: ["Please don't disable the news, it's my only way to get my voice heard..."],
-	m27: ["Now that we use OmegaNum, we have become ordinals."],
-	m28: ["There is a timewall coming up, I can just sense it."],
-	m29: ["Bad testing"],
-	m30: ["Click <a href='https://www.youtube.com/watch?v=lXMskKTw3Bc' style='color: grey;'>here</a> to unlock something special..."],
-	m31: ['"Can you make this a news ticker?" - The guy who made Tree Game'],
-	m32: ['"Ya like jazz?" - BBB'],
-	m33: ["Remember to export often!"],
-	m34: ["Gotta wonder what you're using to travel this far"],
-	m35: ["BREAKING NEWS: Florida Man goes out for a jog: becomes High God of the Omniverse"],
-	m36: ["This feature is definitely not a ripoff of anything else..."],
-	m37: ["This is not the 69th news ticker"],
-	m38: ["If you saw the loading screen, I know, it's really creative."],
-	m39: ["If you can see this, get back to playing the game"],
-	m40: ["There is a news ticker entry out there that has apparently tried to rick roll people. So far only they have 1 known victim."],
-	m41: ["What if you wanted to go to heaven, but god said <span class='sc'>(softcapped)</span>"],
-	m42: ["Softcapped: the game"],
-	m43: ['"Playing the game 5 times is fun" - Bugged out Ink'],
-	m44: ['"Gaming." - Danny DeVito'],
-	m45: ['"I need a raise" - Ink after wasting his life actually enjoying something'],
-	m46: ["And the winner is, Leonardo DiCaprio"],
-	m47: ['"But thats just a theory, a game theory!"- Matpat'],
-	m48: ['"But thats just a theory, a film theory!"- Matpat'],
-	m49: ['"But thats just a theory, a food theory!"- Patmat'],
-	m50: ['"Nont" - Jacorb after 5 hours has passed'],
-	m51: ["The most recent feature of Distance Incremental is not a ripoff, or at least you can't prove that in court"],
-	m52: ["I should make a mod of Antimatter Dimensions that releases Reality before Hevipelle does..."],
-	m53: ["Maybe you're actually Slabdrill and just don't realize it"],
-	m54: ["Kirb is still faster than you"],
-	m55: ["Hotkeys are the latest fashion trend"],
-	m56: ["Mom, look! I'm on the news!"],
-	m57: ["Are we getting paid for this?"],
-	m58: ['"If you stare too long at the ticker, the ticker stares back at you" - Some guy that played Antimatter Dimensions'],
-	m59: ["Are you the real Slim Shady? If so, get out of your chair as soon as you feasibly can."],
-	m60: ["Click <a href='https://www.youtube.com/watch?v=xfr64zoBTAQ' style='color: grey;'>this</a> to walk 1 extra micrometer, whatever that means..."],
-	m61: ['"Wait... Its all softcapped?"   "Always has been."   *Gets shot by (softcapped)*'],
-	m62: ["Click <a href='#' onclick='return false;'>here</a> to make nothing happen"],
-	m63: ["Due to a recent influx of news stories we have decided to make the news ticker <span class='sc'>(softcapped)</span>"],
-	m64: ['"I wonder if my lore will ever catch up to the most recent update" -CRG'],
-	m65: ["This message has been (softcapped) so you can't re-"],
-	m66: ["Maybe try getting some distance in real life? It's just a suggestion..."],
-	m67: ['"The engineers have invaded Distance Incremental and have invented their own notation! Get out while you still can!" - A Scientist'],
-	m68: ['"I heard that Absurd Mode is fun, might try it out later" - Some new player who just finished normal mode'],
-	m69: ['"Nice." - The guy who made the 69th news ticker message'],
-	m70: ["A softcapped is you!"],
-	m71: ['"Absurd mode is just dumb." - A reddit user'],
-	m72: ['I tried looking for some inflation, but suddenly I heard a quiet yet scary noise: "softcapped"'],
-	m73: ["1 Star Rating: Egg isn't the next mechanic"],
-	m74: ["Crackle comes in the egg update in 5 minutes"],
-	m75: ["Does fome even exist?"],
-	m76: ["There are at least 2 rick rolls in the news... can you collect them all???"],
-	m77: ["&quot;It's Siivagunner, not Silvagunner&quot; - somebody that once told me that they were gonna give me up"],
-	m78: ["Breaking News: Florida man starts speaking French after another news ticker tells him that he's officially Canadian"],
-	m79: ["I'm gonna add some new news ticker messages, so I need ideas"],
-	m80: ["Jacorbian balancing is liked now, but in 10 years, incremental games will be completable in under 3 minutes."],
-	m81: ["Maybe this is a meta joke. Maybe this is a bored game dev running out of news ticker ideas. Who knows!"],
-	m82: ["This game is brought to you by Jacorb, the incremental game dev who has no idea what he's doing"],
-	m83: ["In an alternate universe, all the (softcapped) are replaced with (obscured), the scalings have no names, and Distance Incremental has weeklong timewalls."],
-	m84: ["I wonder if you can escape the multiverse..."],
-	m85: ['"Darn it, I have to restart my lore because we are not even at the thing after multiverse!" -CRG'],
-	m86: ['"Canada does not exist..." -Him'],
-	m87: ["Jacorb only created Hiker's Dream because he doesn't exercise."],
-	m88: ["You may have noticed that there's a donate button. If you didn't, well you have noticed now!"],
-	m89: ["For all the tickers saying you are Canadian: Canadian or not, you are enjoying this game."],
-	m90: ["In 2073, we will be at v193.6, with over 200 prestige layers, and the game will cost over $20.00"],
-	m91: ["Well yes, but actually yes, but actually yes, but actually yes, but actually yes, but actually yes, but actually yes, but actually yes, but actually yes, but actually yes, but actually yes, but actually yes, but actually -INFINITE LOOP-"],
-	m92: ["Check the console after pressing <a href='#' onclick='console.log(ehehe()); return false;'>here</a>..."],
-	m93: ["Hello puny mortals. I have come back in time to tell you that this game will be dead in two days... or maybe I've come back too far?"],
-	m94: ['"If I edit a message to ping, will it actually ping the user?" - New Discord User'],
-	m95: ['"Sea urchins, malt? Whats next, cream pie?" - A food nerd'],
-	m96: ["Jacorb finds it mind-boggling that DI was first released publicly on May 1st 2020. You'd better remember that, you might see it in a Kahoot!"],
-	m97: ["Ticker: Ticker: Ticker: Ticker: Ticker: Ticker: Ticker: T- go to #spam please :)"],
-	m98: ["Paradoxes 101: This statement is false."],
-	m99: ["Paradoxes 201: The following statement is false. The previous statement is true."],
-	m100: ["Paradoxes 301: The following statement is false. The following statement is false. The first statement is false."],
-	m101: ["Jacorb's mental instability is increasing quite quickly. If he reaches 100% mental instability, the multiverse implodes."],
-	m102: ["Has this game been abandoned by its developer? "+((Math.random()>0.5)?"Obviously yes.":"Definitely not.")],
-	m103: ['"When is the egg update coming?" - The Almighty Orb about his own game'],
-	m104: ["We're lucky that our universes were never infected, I'm sure there's some parallel multiverse out there where that's an issue..."],
-	m105: ["Some people say that each multiverse does not have its own High Gods. Those people tend not to survive very long around here."],
-	m106: ["Some people say that there is only one set of High Gods. Those people tend not to survive very long around here."],
+	m1: ["欢迎来到最真实的旅行。"],
+	m2: ["新闻滚动条委员会全体向你问好。"],
+	m3: ["从这里一路加速，直到宇宙尽头。"],
+	m4: ["最大速度是多宇宙的灾祸。"],
+	m5: ["癌症记数法暂时被挡在门外了……"],
+	m6: ["试试不用成就通关"],
+	m7: ["走到现在，你大概至少碾过 1 只蜗牛了"],
+	m8: ["想找罪受的话，试试工程记数法"],
+	m9: ["这里没有真正的无限"],
+	m10: ["来尝一口二进制记数法！"],
+	m11: ["只有弱鸡才用五级运算"],
+	m12: ["如果你能看到这条，你已经被官方认证为加拿大人了"],
+	m13: ["距更新还有 5 光时"],
+	m14: ["你该试试荒谬模式，说不定会挺好玩"],
+	m15: ["永不让你降落，永不让你升天 —— 阿克·里斯特利"],
+	m16: ["本台报道：一名身手极快的男子正以火影跑冲向 51 区，可惜晚了 5 个月"],
+	m17: ["本游戏灵感来自 Hevipelle 的《反物质维度》（以及它的各种 模组，尤其是 NG+++）"],
+	m18: ["这里的离线进度很弱，但那只是因为不想让你走 :("],
+	m19: ["有人说这游戏不平衡，其实只是别的游戏都太平衡了。"],
+	m20: ["神秘的 Corvid Twenty 病毒已被处理（至少目前如此）"],
+	m21: ["既然能退回原点，为什么还要前进？"],
+	m22: ["高高在上的神明正俯视着你（也许是仰视，看来你比我想的走得更远）"],
+	m23: ["如果我没弄错的话，目前的日期是"+new Date().toISOString().substring(0, 10)+"."],
+	m24: ["下一项机制是蛋"],
+	m25: ["这游戏一点都不卡，只是你的瞳孔放得太大。"],
+	m26: ["求你别关掉新闻，这是我唯一能让人听见我声音的途径……"],
+	m27: ["既然我们用上了 OmegaNum，我们也就成了序数。"],
+	m28: ["前面有堵时间墙，我能感觉到。"],
+	m29: ["测试稀烂"],
+	m30: ["Click <a href='https://www.youtube.com/watch?v=lXMskKTw3Bc' style='color: grey;'>这里</a>解锁些特别的东西……"],
+	m31: ['「能把这个做成新闻滚动条吗？」——《树游戏》的作者'],
+	m32: ['「你喜欢爵士吗？」—— BBB'],
+	m33: ["记得经常导出！"],
+	m34: ["真好奇你是用什么跑到这么远的"],
+	m35: ["突发新闻：佛罗里达男子出门跑个步，结果跑成了全能宇宙的至高神"],
+	m36: ["这个功能绝对没有抄任何东西……"],
+	m37: ["这条不是第 69 条新闻滚动条"],
+	m38: ["如果你见过那个加载界面，我知道，它真的很有创意。"],
+	m39: ["如果你能看到这条，回去接着玩游戏"],
+	m40: ["据说有条新闻滚动条试图对玩家来一发 Rick Roll。目前已知的受害者只有 1 名。"],
+	m41: ["你想上天堂，结果上帝说 <span class='sc'>(已软上限)</span>"],
+	m42: ["《软上限》：游戏版"],
+	m43: ['「把这游戏玩上 5 遍挺好玩的」—— 卡了bug的 Ink'],
+	m44: ['「打游戏。」—— 丹尼·德维托'],
+	m45: ['「我要涨薪」——Ink，在把一辈子浪费在真正享受的事情上之后'],
+	m46: ["得奖的是——莱昂纳多·迪卡普里奥"],
+	m47: ['「但这只是个学说，一个游戏学说！」——Matpat'],
+	m48: ['「但这只是个学说，一个电影学说！」——Matpat'],
+	m49: ['「但这只是个学说，一个食品学说！」——Patmat'],
+	m50: ['「Nont」——Jacorb，5小时之后'],
+	m51: ["《距离增量》最新的功能绝对不是抄的，至少你在法庭上证明不了"],
+	m52: ["我该给《反物质维度》做个模组，抢在 Hevipelle 之前把「现实」版本先放出来……"],
+	m53: ["说不定你其实就是 Slabdrill，只是自己还没发现"],
+	m54: ["Kirb 还是比你快"],
+	m55: ["快捷键是最新的时尚潮流"],
+	m56: ["妈，快看！我上新闻了！"],
+	m57: ["我们干这个有钱拿吗？"],
+	m58: ['「你要是盯着滚动条看太久，滚动条也会盯着你看」——某个玩过《反物质维度》的人'],
+	m59: ["你是货真价实的 Slim Shady 吗？如果是，那就赶紧从椅子上起来吧——只要你还起得来。"],
+	m60: ["Click <a href='https://www.youtube.com/watch?v=xfr64zoBTAQ' style='color: grey;'>这里</a>多走 1 微米，管它是什么意思……"],
+	m61: ['「等等……全都被软上限了？」   「一直都是。」   *被 (软上限) 一枪崩了*'],
+	m62: ["Click <a href='#' onclick='return false;'>这里</a>什么也不会发生"],
+	m63: ["由于近期新闻来稿暴增，我们决定把新闻滚动条<span class='sc'>(软上限)</span>"],
+	m64: ['「我在想我的设定什么时候才能追上最新版本」——CRG'],
+	m65: ["本消息已被 (软上限)，所以你没机会再—"],
+	m66: ["要不现实里也去跑点距离？只是个建议……"],
+	m67: ['「工程师们已经入侵《距离增量》，还发明了他们自己的记数法！趁还跑得掉，快跑！」——一位科学家'],
+	m68: ['「听说荒诞模式挺好玩，改天试试」——某个刚通关普通模式的新人'],
+	m69: ['「不错。」——写下第69条新闻滚动条的人'],
+	m70: ["被软上限的人就是你！"],
+	m71: ['「荒诞模式就是蠢。」——某位 Reddit 用户'],
+	m72: ['我本想找点通胀，却突然听见一个细微又可怕的声音：「软上限」'],
+	m73: ["1星差评：蛋不是下一个机制"],
+	m74: ["Crackle 会在5分钟后的蛋更新里登场"],
+	m75: ["泡沫梗到底存在吗？"],
+	m76: ["新闻里至少藏了2个瑞克摇……你能全部收齐吗？？？"],
+	m77: ["&quot;是 Siivagunner，不是 Silvagunner&quot;——某个曾经告诉我他要放弃我的人"],
+	m78: ["突发新闻：佛罗里达男子在另一条滚动条宣布他「正式成为加拿大人」之后，开始说法语"],
+	m79: ["我打算再加几条新闻滚动条，所以急需灵感"],
+	m80: ["现在大家都喜欢 Jacorb 式平衡，但10年后，增量游戏都能在3分钟内通关。"],
+	m81: ["也许这是个元笑话。也许只是个闲得发慌、滚动条创意见底的开发者。谁知道呢！"],
+	m82: ["本游戏由 Jacorb 呈现——一个完全不知道自己在干什么的增量游戏开发者"],
+	m83: ["在另一个平行宇宙里，所有 (软上限) 都换成了 (遮蔽)，折算没有名字，而《距离增量》的时间墙长达一周。"],
+	m84: ["不知道你能不能逃出多宇宙……"],
+	m85: ['「可恶，我又得重写设定了，因为我们现在连多宇宙之后的内容都还没到！」——CRG'],
+	m86: ['「加拿大并不存在……」——他'],
+	m87: ["Jacorb 做《徒步者之梦》只是因为他懒得运动。"],
+	m88: ["你可能已经注意到有个捐赠按钮了。如果没注意到——那现在总该注意到了吧！"],
+	m89: ["给所有说你「是加拿大人」的滚动条一句话：不管是不是加拿大人，你都在享受这款游戏。"],
+	m90: ["到了2073年，我们会更新到 v193.6，拥有超过200层声望，而游戏将卖到 $20.00 以上"],
+	m91: ["嗯，是的，但其实是是的，但其实是是的，但其实是是的，但其实是是的，但其实是是的，但其实是是的，但其实是是的，但其实是是的，但其实是是的，但其实是是的，但其实是是的，但其实是—【无限循环】"],
+	m92: ["按 <a href='#' onclick='console.log(ehehe()); return false;'>这里</a> 后查看控制台。.."],
+	m93: ["你好啊，渺小的凡人。我穿越回来是想告诉你，这游戏两天后就凉了……又或者，我穿得太远了？"],
+	m94: ['「如果我编辑一条消息加上@，真的会提醒到那个人吗？」——某位 Discord 新用户'],
+	m95: ['「海胆、麦芽？下一步是不是该奶油派了？」——一个吃货'],
+	m96: ["Jacorb 至今想不通，《距离增量》竟然早在2020年5月1日就公开发布了。你最好记住这个日期，说不定哪天 Kahoot! 里就会考到！"],
+	m97: ["滚动播报：滚动播报：滚动播报：滚动播报：滚动播报：滚动播报：滚动播报：滚- 请去 #spam 频道 :)"],
+	m98: ["悖论101：这句话是假的。"],
+	m99: ["悖论201：下面这句话是假的。上面这句话是真的。"],
+	m100: ["悖论301：下面这句话是假的。下面这句话是假的。第一句话是假的。"],
+	m101: ["Jacorb 的精神不稳定度正在飞快攀升。一旦达到 100%，多宇宙就会内爆。"],
+	m102: ["这个游戏的作者会弃坑吗？"+((Math.random()>0.5)?"显然是的。":"绝对不会。")],
+	m103: ['“鸡蛋更新什么时候出？”——全能宝珠谈论自己做的游戏'],
+	m104: ["幸好我们的宇宙从来没被感染过，不过我敢说某个平行多宇宙里，这正闹得欢呢……"],
+	m105: ["有人说每个多宇宙都各自拥有高等神。这种人在这儿通常活不太久。"],
+	m106: ["也有人说高等神只有一套。这种人在这儿通常活不太久。"],
 
 	// Distance-based Conditions
 	d1: [
-		"You've travelled more than me today",
+		"您比我今天走得更远",
 		function () {
 			return player.distance.gte(500);
 		}
 	],
 	d2: [
-		"The world is your pebble",
+		"世界磅礴走泥丸",
 		function () {
 			return player.distance.gte(DISTANCES.ly);
 		}
 	],
 	d3: [
-		"I guess multiple universes exist then",
+		"我看宇宙是有很多个了",
 		function () {
 			return player.distance.gte(DISTANCES.uni);
 		}
 	],
 	d4: [
-		"To Infinity and beyond!",
+		"飞向宇宙，浩瀚无限！",
 		function () {
 			return player.distance.gte(ExpantaNum.mul(DISTANCES.uni, Number.MAX_VALUE));
 		}
 	],
 	d5: [
-		"You are a very dedicated addict",
+		"您真的是个一心一意的着迷者",
 		function () {
 			return player.distance.gte(ExpantaNum.mul(DISTANCES.uni, "1e100000"));
 		}
 	],
 	d6: [
-		"Stop grinding or you'll go insane within the next 5 hours!",
+		"别再刷了，不然不出5个小时您就要抓狂了！",
 		function () {
 			return player.distance.gte(ExpantaNum.mul(DISTANCES.uni, "1e2000000"));
 		}
 	],
 	d7: [
-		"Uni sounds like a prestige currency",
+		"宇宙听起来有点像某种转生货币",
 		function () {
 			return player.distance.gte(ExpantaNum.mul(DISTANCES.uni, 5));
 		}
 	],
 	d8: [
-		"Welcome to the Fome Club...",
+		"欢迎来到泡沫俱乐部……",
 		function() {
 			return player.distance.gte(ExpantaNum.mul(DISTANCES.uni, "1e42000000"));
 		}
 	],
 	d9: [
-		"Heya. You've been busy, huh? So, i've got a question for ya. Do you think even the worst person can change? That everybody can be a good person, if they just try? Heh heh heh he... All right. Well here's a better question. Do you wanna have a bad time? 'Cause if you take another step forward... You are REALLY not going to like what happens next. Welp. Sorry, old lady. This is why i never make promises.",
+		"嘿呀。您最近很忙啊，嗯？所以，我有一个问题要问你。你是否觉得即使是最糟糕的人也能够改变？所有人都可以成为好人，只要他们肯去尝试？嘿嘿嘿嘿……好吧。那么，我有个更好的问题。你想经历一段糟糕的时光吗？不要再向前迈进半步了……否则接下来会发生的事，你可绝对不会喜欢。好吧，抱歉了，老女士。这就是我从不作承诺的原因。",
 		function() {
 			return player.distance.gte(ExpantaNum.mul(DISTANCES.uni, "1e108000000"));
 		}
 	],
 	d10: [
-		"The multiverse isn't enough for you, is it?",
+		"多宇宙都满足不了你了，对吗？",
 		function() { return player.distance.gte(DISTANCES.mlt) },
 	],
 
 	// Mode-based Conditions
 	mod1: [
-		"How could you do this to yourself??",
+		"您怎么会这么对自己的？？",
 		function () {
 			return player.modes.includes("hard");
 		}
 	],
 	mod2: [
-		"No more achievement grinding for you, buddy",
+		"兄弟，你的刷成就生涯到此为止了",
 		function () {
 			return player.modes.includes("aau");
 		}
 	],
 	mod3: [
-		"This mode is the most boring...",
+		"这模式无聊到爆了……",
 		function () {
 			return player.modes.includes("na");
 		}
 	],
 	mod4: [
-		"This is illegal! You cannot do this to your game!",
+		"这不合法！您怎敢这样对游戏！",
 		function () {
 			return player.modes.includes("easy");
 		}
 	],
 	mod5: [
-		"The oyster is your oyster is your oyster is your oyster is your oyster",
+		"任你翱翔任你翱翔任你翱翔任你翱翔任你翱翔",
 		function () {
 			return player.modes.includes("extreme");
 		}
 	],
 	mod6: [
-		"How can you even read this?",
+		"您怎么可能读到这段话的？",
 		function () {
 			return player.modes.includes("absurd");
 		}
 	],
 	mod7: [
-		"If you're really a hiker, then go for a hike.",
+		"如果您真的是旅人，那么就开始旅行吧。",
 		function () {
 			return player.modes.includes("hikers_dream")
 		}
 	],
 	mod8: [
-		"Hiker's Dream was brought to you by ~reda~ (if you're angry about anything in this mode, it's his fault)",
+		"旅人之梦制作者为~reda~(如果这模式中任何东西让您抓狂了，请找他算帐)",
 		function () {
 			return player.modes.includes("hikers_dream")
 		}
@@ -236,43 +236,43 @@ const NEWS_DATA = {
 
 	// Chance-based Conditions
 	c1: [
-		"This is a rare news ticker! You win a negligible amount of minor satisfaction!",
+		"这是一条稀有新闻播报！你赢得了微不足道的一点点小满足感！",
 		function () {
 			return Math.random() < 0.25;
 		}
 	],
 	c2: [
-		"This is a super rare news ticker! You win a decent amount of satisfaction...",
+		"这条滚动新闻非常稀有！您的运气真的很好……",
 		function () {
 			return Math.random() < 0.1;
 		}
 	],
 	c3: [
-		"This is an ultra rare news ticker! You win an obscene amount of happiness!",
+		"这条滚动新闻极其稀有！您的运气真的好到爆啦！",
 		function () {
 			return Math.random() < 0.0025;
 		}
 	],
 	c4: [
-		"All your smarts are no chance for dumb luck",
+		"任你千算万算,不及我豪运一半",
 		function () {
 			return Math.random() < 1e-9;
 		}
 	],
 	c5: [
-		"Your luck skills have broke the universe",
+		"您的运气已经可以毁灭宇宙了",
 		function () {
 			return Math.random() < 1e-15;
 		}
 	],
 	c6: [
-		"Your luck skills have broke the multiverse, and everything within it",
+		"您的运气已经毁灭了多宇宙以及其中的所有一切",
 		function() {
 			return Math.random() < 1e-30;
 		}
 	],
 	c7: [
-		"If you went through 1 news ticker every planck time, and waited until the end of the universe's life, you still should not see this",
+		"即使您每个普朗克时间看1条滚动新闻，经过宇宙年龄的时间，都看不到这条新闻",
 		function() {
 			return Math.random() < 1e-80;
 		}
@@ -280,55 +280,55 @@ const NEWS_DATA = {
 
 	// Achievement-based Conditions
 	a1: [
-		"You're a superstar in this world of false light",
+		"您是这个假光世界的超级明星",
 		function () {
 			return player.achievements.length >= 5;
 		}
 	],
 	a2: [
-		"Wow, you are slightly dedicated",
+		"哇哦，您有点投入啊",
 		function () {
 			return player.achievements.length >= 10;
 		}
 	],
 	a3: [
-		"Out to the world beyond the rocket",
+		"前往火箭以外的世界",
 		function () {
 			return player.achievements.length >= 20;
 		}
 	],
 	a4: [
-		"Fueling from here to the grave",
+		"补充燃料，弹指间就是一辈子",
 		function () {
 			return player.achievements.length >= 30;
 		}
 	],
 	a5: [
-		"Reversing time since 2116",
+		"从2116年开始时间反演",
 		function () {
 			return player.achievements.length >= 40;
 		}
 	],
 	a6: [
-		"Death is the new life",
+		"死亡即是新生",
 		function () {
 			return player.achievements.length >= 50;
 		}
 	],
 	a7: [
-		"Nice",
+		"很好",
 		function () {
 			return player.achievements.length == 69;
 		}
 	],
 	a8: [
-		"There is no discord in the options menu. Don't look for it please...",
+		"选项中没有Discord频道。请别找了……",
 		function () {
 			return player.achievements.length >= 80;
 		}
 	],
 	a9: [
-		"Get back here in Absurd Mode, I dare you",
+		"有能耐你就在荒诞模式玩到这啊",
 		function () {
 			return player.achievements.length >= 96 && !player.modes.includes("absurd");
 		}
@@ -336,213 +336,213 @@ const NEWS_DATA = {
 
 	// Special Conditions
 	s1: [
-		"Patcail thought Jacorb took his collapse feature. But if he did then I guess Patcail should name his game Ordinal Dimensions. - NiceManKSP",
+		"Patcail认为是Jacorb拿走了他的坍缩点子。但如果真这么做了，那Patcail恐怕就得把他的游戏名字改成序数维度了。 —— NiceManKSP",
 		function () {
 			return player.collapse.unl;
 		}
 	],
 	s2: [
-		"Pathogens more like coronavirus",
+		"病原体更像是旧亚病毒",
 		function () {
 			return player.pathogens.unl;
 		}
 	],
 	s3: [
-		"The universe was calm, but then the Pathogen Nation attacked.",
+		"宇宙很安静，但不久病原体国就打过来了。",
 		function () {
 			return player.elementary.times.gt(0);
 		}
 	],
 	s4: [
-		"Leptons sound like a soft drink - Mark's Rival's Rival",
+		"轻子听着像是什么软饮料的名字 —— Mark's Rival's Rival",
 		function () {
 			return player.elementary.times.gt(0);
 		}
 	],
 	s5: [
-		"The Bosons will Gauge out your eyes",
+		"玻色子会让你的眼珠子都惊掉",
 		function () {
 			return player.elementary.times.gt(0);
 		}
 	],
 	s6: [
-		"The news ticker committee notice that you are starting to move. They are not quite afraid just yet.",
+		"滚动新闻委员会注意到您开始行动了。他们目前完全不虚。",
 		function () {
 			return player.inf.endorsements.gt(0);
 		}
 	],
 	s7: [
-		"We released the Higgs Update before Aarex! Yay!",
+		"我们比Aarex先弄出了希格斯升级！耶！",
 		function () {
 			return player.elementary.times.gt(0);
 		}
 	],
 	s8: [
-		"Weren't we already using those?",
+		"我们不是早就在用这些了吗？",
 		function () {
 			return player.rockets.gt(0);
 		}
 	],
 	s9: [
-		"It's time to grind some Elementaries!",
+		"该刷点基本重置次数了！",
 		function () {
 			return player.elementary.times.gte(3);
 		}
 	],
 	s10: [
-		"NASA can't afford to fund you anymore.",
+		"NASA已经负担不起您的花费了。",
 		function () {
 			return player.tr.cubes.gt(0);
 		}
 	],
 	s11: [
-		'"1/5 no botbot" - Guy after unlocking the Auto-Robots Automator',
+		'“游戏评分1/5 没有机器人机器人” —— 某个解锁了自动机器人的家伙',
 		function () {
 			return player.automators["robots"]
 		}
 	],
 	s12: [
-		'"To elementary, and beyond!" - Buzz e600k uni',
+		'“前往基本，永不停息！” —— 到达e600k宇宙的Buzz',
 		function () {
 			return player.distance.gte("1e600027")
 		}
 	],
 	s13: [
-		'"I want more PP" - Guy who completes the game and sees no Pantheon Boosts',
+		'“我想要万神殿提升” —— 某个打通了游戏却还没看到万神殿提升的人',
 		function () {
 			return player.inf.pantheon.unl
 		}
 	],
 	s14: [
-		"What if crackle is an affiliate of Slabdrill?",
+		"万一 crackle 其实是 Slabdrill 的小号呢？",
 		function () {
 			return player.inf.derivatives.unl
 		},
 	],
 	s15: [
-		"Accelerons were your biggest mistake",
+		"加速子是你最大的致命伤",
 		function () {
 			return player.elementary.theory.accelerons.unl
 		},
 	],
 	s16: [
-		"We were originally planning on giving a pg-3 rating for this game, but after Cadavers were added, we have decided to up it to 18+",
+		"本来这个游戏的评级是pg-3的，但由于有了残骸的存在，只好变成18+了",
 		function () {
 			return player.collapse.cadavers.gt(0)
 		},
 	],
 	s17: [
-		"You have achieved true lightspeed!",
+		"您真的达到了光速！",
 		function () {
 			return player.bestV.gte(299792458)
 		},
 	],
 	s18: [
-		"Physics can no longer hold me down!",
+		"物理学已经阻止不了您了！",
 		function () {
 			return player.bestV.gte(299792458*1.1)
 		},
 	],
 	s19: [
-		'"But where are the replicants?" - NG+++ fan after unlocking preons',
+		'“复制品哪去了？” —— 解锁了前子的NG+++爱好者',
 		function () {
 			return player.elementary.theory.preons.unl
 		}
 	],
 	s20: [
-		"This is a crime against Reality.",
+		"对抗现实是重罪。",
 		function () {
 			return player.inf.pantheon.purge.active && !player.inf.stadium.current=="reality"
 		}
 	],
 	s21: [
-		'"Help" - People who realized that Cadavers are just bodies',
+		'“救命啊” —— 明白残骸实际上是指什么东西的人们',
 		function () {
 			return player.collapse.cadavers.gt(0)
 		}
 	],
 	s22: [
-		"Wait, Ordinal Dimensions is taken?",
+		"等等，已经有叫序数维度的游戏了？",
 		function () {
 			return player.collapse.unl;
 		}
 	],
 	s23: [
-		"Fome does exist!",
+		"泡沫是存在的！",
 		function() { return player.elementary.foam.unl },
 	],
 	s24: [
-		"Time to refoam your protofoam.",
+		"是时候重构太初泡沫了。",
 		function() { return player.elementary.foam.maxDepth.gte(5) },
 	],
 	s25: [
-		"Entropy is the arrow of time, leading you to the future (hopefully it doesn't take you too far into the future)",
+		"熵是时间之矢，引领您前往未来(希望它不会将您带到太未来的地方)",
 		function() { return player.elementary.entropy.unl },
 	],
 	s26: [
-		"I guess it's time to sacrifice your Fermions into Skyrmions!",
+		"我看，是时候将费米子转换为斯格明子了！",
 		function() { return player.elementary.sky.unl },
 	],
 	s27: [
-		"This isn't an Aarex game, there is no Elementary News Ticker...",
+		"这游戏跟Aarex无关，没有基本粒子的滚动新闻……",
 		function() { return player.elementary.particles.gt(0) },
 	],
 	s28: [
-		"Believe it or not, the news ticker is this game's only source of RNG.",
+		"信不信随您，本游戏唯一随机的地方就是滚动新闻。",
 		function() { return player.distance.gte(1e86)&&player.distance.lte("1e10000") },
 	],
 	s29: [
-		"This message started at the exact moment you reached the end of the multiverse!",
+		"当您刚好达到多宇宙的终点时这条消息就出现了！",
 		function() { return !player.ended&&player.distance.gte(DISTANCES.mlt) },
 	],
 	s30: [
-		"Wow you completed TV20, a completely meaningless quest that got you no reward. How do you feel now?",
+		"哇哦您到达了学说宇宙深度20，到这个时候已经没有任何意义了。您感觉如何？",
 		function() { return player.elementary.theory.depth.gt(20) },
 	],
 	s31: [
-		"Gonna transfoam myself to Skyrmions!",
+		"是时候将自己转换为斯格明子了！",
 		function() { return player.elementary.sky.unl },
 	],
 	s32: [
-		"Florida Man tried to reach the end of multiverse, but dissolved into 3 quantum fields.",
+		"佛罗里达一男子尝试到达多宇宙的终点，却被分解成了3个量子场。",
 		function() { return player.elementary.foam.unl },
 	],
 	s33: [
-		'"Elementary is cool, it has hadronic challenged me to make up theories and has brought to photonic light a new meme: fome, I must go now, my skyrmions need me." - A really punny guy',
+		'“基本粒子很棒，它强子挑战了我编造学说，并给光子光追加了一个新梗：泡沫，我得走了，斯格明子需要我。” —— 一个真的一语双关的家伙',
 		function() { return player.elementary.sky.unl },
 	],
 	s34: [
-		"No wait please, don't obliterate the multiverse, I need it to survive!",
+		"等等，别，别毁灭多宇宙，没了它我就死定了！",
 		function() { return player.distance.gte(DISTANCES.mlt)&&player.mlt.times.eq(0) },
 	],
 	s35: [
-		"If the world is your oyster, then the multiverse is your ocean. That's right, you own the ocean now.",
+		"如果说这个世界遍地黄金，那么多宇宙则是金之海。是的，您现在拥有它了。",
 		function() { return player.mlt.times.gt(0) },
 	],
 	s36: [
-		'"But where are the pentogens?" - Incremental Mass fan after unlocking multiverses',
+		'“可那些 pentogens 去哪儿了？”——刚解锁多宇宙的《Incremental Mass》粉丝',
 		function () {
 			return player.mlt.times.gt(0)
 		}
 	],
 	s37: [
-		"lOoK iT'S cRaCKlE!?!?!?!!",
+		"裂了，我裂开了！？！？！？！！",
 		function() { return player.inf.derivatives.amts.crackle!==undefined },
 	],
 	s38: [
-		'"(Derivative after the latest you have unlocked) when?" - A derivative enthusiast',
+		'“下一个导数什么时候才解锁？” —— 某个导数狂魔',
 		function() { return player.mlt.highestCompleted>=2 },
 	],
 	s39: [
-		"Even the High Gods aren't perfect. Although they're supposed to look over the multiverse, there are some threats that are just... too much.",
+		"即使至高神也有不完美之处。虽然他们很想时时巡视多宇宙，但有一些威胁实在……太大了。",
 		function() { return player.elementary.times.gte(555) && player.elementary.times.lt(777777) },
 	],
 	s40: [
-		"There are more multiverses out there, somewhere... I wonder what sort of chaos is going on over there.",
+		"那里还有更多的多宇宙……我也不知道那里会有什么样的混乱了。",
 		function() { return player.mlt.highestCompleted>=5 },
 	],
 	s41: [
-		"This is not a simulation, this is not fake, the multiverse is going to explode. This is not fake news, YOU are fake news. The multiverse is exploding in 3, 2, 1... FAKE NEWS!!!! YOU ARE FAKE!!! GET REAL HAHAHAHAHAHAH.",
+		"这不是模拟，这不是假的，多宇宙就要炸了。这不是假新闻，你才是假新闻。多宇宙将在 3、2、1…… 爆炸！！！！假新闻！！！！你才是假的！！！认清现实吧哈哈哈哈哈哈哈哈。",
 		function() { return player.mlt.times.gt(0) },
 	],
 };

@@ -3,7 +3,7 @@ const MLT_COMPS_MIL = {
     1: [
         {
             req: new ExpantaNum(1),
-            desc: "Time Speed can affect the speed of Elementary Particles at a reduced rate.",
+            desc: "时间速度能以降低的速率影响基本粒子的速度。",
             effect() {
                 let ret = tmp.timeSpeed ? tmp.timeSpeed.max(1).log10().add(1).pow(15) : new ExpantaNum(1)
                 return ret
@@ -11,7 +11,7 @@ const MLT_COMPS_MIL = {
             effectDesc(eff=this.effect()) { return showNum(eff)+'x' },
         }, {
             req: new ExpantaNum(2),
-            desc: "Time Speed can affect the speed of Theory subfeatures at a reduced rate.",
+            desc: "时间速度能以较低倍率影响学说子功能的运作速度。",
             effect() {
                 let ret = {}
                 let time = tmp.timeSpeed ? tmp.timeSpeed : new ExpantaNum(0)
@@ -19,10 +19,10 @@ const MLT_COMPS_MIL = {
                 ret.second = time.max(1).log10().add(1).pow(25)
                 return ret
             },
-            effectDesc(eff=this.effect()) { return 'Supersymmetry Resources, Strings, Inflatons: '+showNum(eff.first)+'x; Preons: '+showNum(eff.second)+'x' },
+            effectDesc(eff=this.effect()) { return '超对称资源、弦、暴胀子： '+showNum(eff.first)+'x；前子： '+showNum(eff.second)+'x' },
         }, {
             req: new ExpantaNum(3),
-            desc: "Time Speed can affect the speed of all Foam types at a reduced rate.",
+            desc: "时间速度能以较低倍率影响所有泡沫类型的运作速度。",
             effect() {
                 let time = tmp.timeSpeed ? tmp.timeSpeed : new ExpantaNum(0)
                 let ret = time.max(1).log10().add(1).pow(150)
@@ -34,7 +34,7 @@ const MLT_COMPS_MIL = {
     2: [
         {
             req: new ExpantaNum(1),
-            desc: "Pions & Spinors boost Skyrmions gain.",
+            desc: "π介子与旋量加成斯格明子获取。",
             effect() {
                 let ret = player.elementary.sky.pions.amount.add(1).log10().add(1)
                 .times(player.elementary.sky.spinors.amount.add(1).log10().add(1))
@@ -43,7 +43,7 @@ const MLT_COMPS_MIL = {
             effectDesc(eff=this.effect()) { return showNum(eff)+'x' },
         }, {
             req: new ExpantaNum(2),
-            desc: "Skyrmions boosts Hadron exponents at a reduced rate.",
+            desc: "斯格明子以较低倍率加成强子指数。",
             effect() {
                 let ret = player.elementary.sky.amount.add(1).log10().add(1).pow(1/2)
                 return ret
@@ -51,16 +51,16 @@ const MLT_COMPS_MIL = {
             effectDesc(eff=this.effect()) { return showNum(eff)+'x' },
         }, {
             req: new ExpantaNum(3),
-            desc: "All Pion/Spinor Upgrades &theta; are thrice stronger.",
+            desc: "所有π介子/旋量升级的 &theta; 增强为三倍。",
         },
     ],
     3: [
         {
             req: new ExpantaNum(1),
-            desc: "Scaled Photon Upgrades scaling is 90% weaker.",
+            desc: "折算光子升级的缩放弱化90%。",
         }, {
             req: new ExpantaNum(2),
-            desc: "Hadron from Fermions gain is boosted by himself.",
+            desc: "由费米子获取的强子会自我加成。",
             effect() {
                 let ret = player.elementary.fermions.hadrons.amount.add(1).pow(1/5)
                 return ret
@@ -68,7 +68,7 @@ const MLT_COMPS_MIL = {
             effectDesc(eff=this.effect()) { return showNum(eff)+'x' },
         }, {
             req: new ExpantaNum(3),
-            desc: "Make Gauge Force is stronger based on Bosons.",
+            desc: "使规范作用力根据玻色子变强。",
             effect() {
                 let ret = player.elementary.bosons.amount.max(1).log10().div(1000).add(1)
                 return ret
@@ -143,7 +143,7 @@ function updateCompressors() {
 }
 
 function respecCompressors() {
-    if (confirm("You really respec Multiversal Compressors? Then reset Multiversal Compressors, but make Multiverse reset.")) {
+    if (confirm("你真的要重置多元压缩器？这会重置多元压缩器，并执行多宇宙重置。")) {
         player.mlt.compressors = [new ExpantaNum(0), new ExpantaNum(0), new ExpantaNum(0)]
         mltReset(false, true)
     }

@@ -62,7 +62,7 @@ function getIntelligenceGain() {
 function toggleAutoMode(name) {
 	player.autoModes[name] = AUTOMATOR_MODES[name][(AUTOMATOR_MODES[name].indexOf(player.autoModes[name])+1)%AUTOMATOR_MODES[name].length]
 	let btn = new Element("autoMode"+name)
-	btn.setTxt(player.autoModes[name])
+	btn.setTxt(window.autoModeZh(player.autoModes[name]))
 }
 
 function updateAutoTxt(name) {

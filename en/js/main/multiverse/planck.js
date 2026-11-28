@@ -2,25 +2,25 @@ const PLANCK_UPGS = {
     lengths: {
         1: {
             id: 1,
-            desc: "Triple Planck lengths gain.",
+            desc: "普朗克长度获取三倍。",
             cost(x = havePlanckLUpgarde(this.id)) { return ExpantaNum.pow(2, x.pow(1.25).add(1)) },
             effect(x = havePlanckLUpgarde(this.id)) { return ExpantaNum.pow(3, x) },
             effDesc(eff = this.effect()) { return showNum(eff)+'x' },
         },
         2: {
             id: 2,
-            desc: "Multiversal Energy gain softcap starts 10x later, make 50% stronger.",
+            desc: "多元能量获取的软上限延后10倍，并强化50%。",
             cost(x = havePlanckLUpgarde(this.id)) { return ExpantaNum.mul(2, x.pow(1.5)).add(4) },
             effect(x = havePlanckLUpgarde(this.id)) {
                 let ret = ExpantaNum.pow(100, x)
                 if (ret.gte(1e10)) ret = ret.div(1e10).cbrt().mul(1e10)
                 return ret
             },
-            effDesc(eff = this.effect()) { return showNum(eff)+'x later' },
+            effDesc(eff = this.effect()) { return showNum(eff)+'倍之后' },
         },
         3: {
             id: 3,
-            desc: "Make cadavers and Pathogens gain is stronger based on your Planck lengths.",
+            desc: "使残骸与病原体的获取根据你的普朗克长度变强。",
             cost(x = havePlanckLUpgarde(this.id)) { return ExpantaNum.mul(2.5, x.pow(1.5)).add(5) },
             effect(x = havePlanckLUpgarde(this.id)) {
                 let ret = ExpantaNum.mul(0.5, x.mul(player.mlt.planck.lengths.pow(2/3))).add(1)
@@ -31,7 +31,7 @@ const PLANCK_UPGS = {
         },
         4: {
             id: 4,
-            desc: "Make Planck lengths gain is boosted by Pathogens.",
+            desc: "使普朗克长度获取受到病原体加成。",
             cost(x = havePlanckLUpgarde(this.id)) { return ExpantaNum.pow(2, x.pow(1.25).add(1)).mul(2.5) },
             effect(x = havePlanckLUpgarde(this.id)) { return player.pathogens.amount.add(1).log10().add(1).log10().max(0).pow(1/3).mul(x.max(0).pow(1/3)).add(1) },
             effDesc(eff = this.effect()) { return showNum(eff)+'x' },

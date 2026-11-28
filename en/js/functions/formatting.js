@@ -1,8 +1,17 @@
+window.paZh = function (s) { var m = { weakened: "弱化", broken: "破损" }; return m[s] || ""; };
+window.autoModeZh = function (m) { return m === "AMOUNT" ? "数量" : (m === "TIME" ? "时间" : m); };
+window.modeZh = function (n) { var m = {"aau":"全成就","na":"无成就","hard":"困难","extreme":"极限","easy":"容易","absurd":"荒诞","normal":"普通","no achievements":"无成就","all achievements":"全成就","hikers dream":"旅人之梦"}; if (typeof n !== "string") return n; var v = m[n.toLowerCase()]; return v === undefined ? capitalFirst(n) : v; };
+window.perkZh = function (n) { var m = {"godhood":"神性","holy":"神圣","sainthood":"圣徒","glory":"荣耀"}; if (typeof n !== "string") return n; var v = m[n.toLowerCase()]; return v === undefined ? capitalFirst(n) : v; };
+window.UNIT_TABLE = {"dist":{"zh":{"m":"米","km":"千米","Mm":"兆米","Gm":"吉米","Tm":"太米","Pm":"拍米","ly":"光年","pc":"秒差距","kpc":"千秒差距","Mpc":"百万秒差距","Gpc":"十亿秒差距","uni":"宇宙","mlt":"多元宇宙"},"en":{"m":"m","km":"km","Mm":"Mm","Gm":"Gm","Tm":"Tm","Pm":"Pm","ly":"ly","pc":"pc","kpc":"kpc","Mpc":"Mpc","Gpc":"Gpc","uni":"uni","mlt":"mlt"}},"time":{"zh":{"ms":"毫秒","s":"秒","m":"分钟","h":"小时","d":"天","w":"周","y":"年","mil":"千年"},"en":{"ms":"ms","s":"s","m":"m","h":"h","d":"d","w":"w","y":"y","mil":"mil"}}};
+window.unitMode = function () { try { return localStorage.getItem("distinc-units") === "en" ? "en" : "zh"; } catch (e) { return "zh"; } };
+window.unitName = function (kind, key) { var m = window.UNIT_TABLE[kind][window.unitMode()]; return (m && m[key]) || key; };
+function kindOfName(n) { return Object.prototype.hasOwnProperty.call(TIMES, n) && !Object.prototype.hasOwnProperty.call(DISTANCES, n) ? "time" : (Object.prototype.hasOwnProperty.call(DISTANCES, n) ? "dist" : "time"); }
+window.particleZh = function (n) { var m = {"up":"上","down":"下","charm":"粲","strange":"奇","top":"顶","bottom":"底","electron":"电子","muon":"μ子","tau":"τ子","netrion":"中微子","vibrino":"振荡子","psi":"普西","meson":"介子","baryon":"重子","hadron":"强子","higgs":"希格斯","photon":"光子","gluon":"胶子","gauge":"规范作用力","graviton":"引力子","boson":"玻色子","fermion":"费米子","quark":"夸克","lepton":"轻子"}; if (typeof n !== "string") return n; var v = m[String(n).toLowerCase()]; return v === undefined ? capitalFirst(n) : v; };
 function disp(val, places, locs, base) {
 	// Taken from OmegaNum.js (but altered slightly)
 	if (val.sign==-1) return "-"+disp(val.abs(), places, locs, base);
 	if (isNaN(val.array[0])) return "NaN";
-	if (!isFinite(val.array[0])) return "Infinity";
+	if (!isFinite(val.array[0])) return "无限";
 	var s="";
 	if (val.array.length>=2){
 		for (var i=val.array.length-1;i>=2;--i){
@@ -21,7 +30,7 @@ function disp(val, places, locs, base) {
 function showNum(val) {
 	val = new ExpantaNum(val);
 	if (val.eq(NaN)) return "NaN";
-	if (val.gte(1/0)) return "Infinity";
+	if (val.gte(1/0)) return "无限";
 	if (val.eq(0)) return "0";
 	if (val.sign == -1) return "-" + showNum(val.abs());
 	return notations[player.options.not](new ExpantaNum(val), player.options.sf - 1, 2);
@@ -82,11 +91,11 @@ function formatDistance(x, fc=multiverseCapped()) {
 		let val = new ExpantaNum(DISTANCES[name]);
 		if (x.lt(val) && i > 0) continue;
 		if (name=="mlt"&&fc) {
-			if (x.eq(val)) return showNum(x.div(DISTANCES.uni)) + " uni";
-			return "??? uni"
+			if (x.eq(val)) return showNum(x.div(DISTANCES.uni)) + " " + window.unitName("dist", "uni");
+			return "???宇宙"
 		}
-		if (DISTANCE_TYPES[name]=="log") return showNum(x.log10().div(val.log10())) + " " + name; 
-		return showNum(x.div(val)) + " " + name;
+		if (DISTANCE_TYPES[name]=="log") return showNum(x.log10().div(val.log10())) + " " + window.unitName("dist", name); 
+		return showNum(x.div(val)) + " " + window.unitName(kindOfName(name), name);
 	}
 }
 
@@ -104,15 +113,15 @@ function formatTime(x) {
 		let name = Object.keys(TIMES)[i];
 		let val = TIMES[name];
 		if (x.lt(val) && i > 0) continue;
-		return showNum(x.div(val)) + " " + name;
+		return showNum(x.div(val)) + " " + window.unitName(kindOfName(name), name);
 	}
 }
 
 function formatGain(amt, gain, name, isDist, gainNotIncluded) {
 	let trueGain = ExpantaNum.mul(name?adjustGen(gain, name):gain, gainNotIncluded||1)
 	let func = isDist?formatDistance:showNum
-	if (trueGain.gte(1e100) && trueGain.gt(amt)) return "(+"+showNum(trueGain.max(1).log10().sub(amt.max(1).log10().max(1)).times(50/VIS_UPDS[player.options.visUpd]))+" OoMs/sec)"
-	else return "(+"+func(trueGain)+"/sec)"
+	if (trueGain.gte(1e100) && trueGain.gt(amt)) return "(+"+showNum(trueGain.max(1).log10().sub(amt.max(1).log10().max(1)).times(50/VIS_UPDS[player.options.visUpd]))+"数量级/秒)"
+	else return "(+"+func(trueGain)+"/秒)"
 }
 
 function isFunc(f) {

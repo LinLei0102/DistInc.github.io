@@ -101,7 +101,7 @@ function updateMultiverseLayer() {
 	}
 	tmp.mlt.layer = new Layer("multiverse", tmp.mlt.can, "normal", true, "mlt", true)
 	if (!tmp.mlt.doGain) tmp.mlt.doGain = function(auto=false) {
-		if (!auto && !player.options.mltnc) if (!confirm("Are you sure you want to do this? It will take some time for you to get back here!")) return "NO";
+		if (!auto && !player.options.mltnc) if (!confirm("您确定要这么做吗？您需要一些时间才能回到这里的！")) return "NO";
 		if (tmp.mlt.layer.gain.gte(1e6)) tmp.ach[195].grant();
 		if (tmp.mlt.layer.gain.gte(1e9)) tmp.ach[197].grant();
 		if (tmp.mlt.layer.gain.gte(1e15)) tmp.ach[204].grant();
@@ -169,14 +169,14 @@ function mltRewardActive(m) { return mltActive(m) || mltCompleted(m) }
 function getMltDisplay(m) {
 	if (m=="NONE") return "";
 	let data = MLT_DATA[m];
-	let display = "<span class='mltMinorTitle'>Multiverse "+(m==0?"Prime":m)+"</span><br><br>"
+	let display = "<span class='mltMinorTitle'>"+(m==0?"主宇宙":"多宇宙 "+m)+"</span><br><br>"
 	if (mltUnlocked(m)) {
-		if (player.mlt.highestCompleted>=m) display += "<i>Completed</i><br><br>"
-		display += (m==0?"":"Effect: ")+((modeActive("extreme") && data.extremeDesc)?data.extremeDesc:data.desc)+"<br>"
-		if (data.reward) display += "<br>Reward: "+data.reward+"<br>"
-		if (data.effectDesc) display += "Currently: "+data.effectDesc(tmp.mlt["mlt"+m+"reward"]?tmp.mlt["mlt"+m+"reward"]:data.effect())+"<br>"
-		if (data.notBalanced) display += "<br><br><b>NOT BALANCED</b>"
-	} else display += "Cost: "+showNum(data.req)+" Multiversal Energy";
+		if (player.mlt.highestCompleted>=m) display += "<i>已完成</i><br><br>"
+		display += (m==0?"":"效果：")+((modeActive("extreme") && data.extremeDesc)?data.extremeDesc:data.desc)+"<br>"
+		if (data.reward) display += "<br>奖励："+data.reward+"<br>"
+		if (data.effectDesc) display += "目前："+data.effectDesc(tmp.mlt["mlt"+m+"reward"]?tmp.mlt["mlt"+m+"reward"]:data.effect())+"<br>"
+		if (data.notBalanced) display += "<br><br><b>暂未平衡</b>"
+	} else display += "花费： "+showNum(data.req)+" 多元能量";
 	return display;
 }
 
@@ -208,7 +208,7 @@ function startMultiverse(m) {
 		player.tab = "main"
 		return;
 	}
-	if (!player.options.mltnc) if (!confirm("Are you sure you want to enter this Multiverse?")) return;
+	if (!player.options.mltnc) if (!confirm("您确定要进入此多宇宙吗？")) return;
 	if (player.mlt.active!=m) mltReset(true);
 	if (m==1) setupMlt1()
 	player.mlt.active = m;
@@ -225,7 +225,7 @@ function setupMltMilestoneTable() {
 	let data = "<table>";
 	for (let r=1;r<=MLT_MILESTONE_NUM;r++) {
 		let id = r-1;
-		data += "<tr><td id='mltMil"+r+"1' class='mltTD'>Req: "+showNum(MLT_MILESTONES[id].req)+" Total Multiversal Energy</td>"
+		data += "<tr><td id='mltMil"+r+"1' class='mltTD'>需求：多元能量总量 "+showNum(MLT_MILESTONES[id].req)+"</td>"
 		data += "<td id='mltMil"+r+"2' class='mltTD'><span id='mltMil"+r+"desc'></span>"
 		if (MLT_MILESTONES[id].effectDesc) data += "<br><br><span id='mltMil"+r+"effDesc'></span>"
 		data += "</td>"

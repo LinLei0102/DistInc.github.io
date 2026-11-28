@@ -13,7 +13,7 @@ function updateTempQuarks() {
 	if (!tmp.elm.ferm.quarkName) tmp.elm.ferm.quarkName = function (noExp = false) {
 		let name = QUARK_NAMES[player.elementary.fermions.quarks.type - 1];
 		let stacks = getQuarkStacks(tmp.elm.ferm.quarkRewards)
-		return capitalFirst(name) + (noExp ? "" : stacks.gt(1) ? "<sup>" + showNum(stacks) + "</sup>" : "");
+		return window.particleZh(name) + (noExp ? "" : stacks.gt(1) ? "<sup>" + showNum(stacks) + "</sup>" : "");
 	};
 	tmp.elm.ferm.quarkEff = function (name) {
 		let qks = player.elementary.fermions.quarks.amount.max(0);
@@ -42,7 +42,7 @@ function updateTempQuarks() {
 	};
 	if (!tmp.elm.ferm.quarkDesc) tmp.elm.ferm.quarkDesc = function (name) {
 		let desc = QUARK_DESCS[name] + "     ";
-		desc += "Currently: " + showNum(tmp.elm.ferm.quarkEff(name)) + "x";
+		desc += "目前：" + showNum(tmp.elm.ferm.quarkEff(name)) + "x";
 		return desc;
 	};
 	if (!tmp.elm.ferm.changeQuark) tmp.elm.ferm.changeQuark = function () {
@@ -67,7 +67,7 @@ function updateTempLeptons() {
 	if (!tmp.elm.ferm.leptonName) tmp.elm.ferm.leptonName = function (noExp = false) {
 		let name = LEPTON_NAMES[player.elementary.fermions.leptons.type - 1];
 		let stacks = getLeptonStacks(tmp.elm.ferm.leptonRewards)
-		return capitalFirst(name) + (noExp ? "" : stacks.gt(1) ? "<sup>" + showNum(stacks) + "</sup>" : "");
+		return window.particleZh(name) + (noExp ? "" : stacks.gt(1) ? "<sup>" + showNum(stacks) + "</sup>" : "");
 	};
 	tmp.elm.ferm.leptonEff = function (name) {
 		let lpts = player.elementary.fermions.leptons.amount;
@@ -101,7 +101,7 @@ function updateTempLeptons() {
 		else return new ExpantaNum(1);
 	};
 	if (!tmp.elm.ferm.leptonDesc) tmp.elm.ferm.leptonDesc = function (name) {
-		let desc = LEPTON_DESCS[name] + "      Currently: ";
+		let desc = LEPTON_DESCS[name] + "目前： ";
 		let eff = tmp.elm.ferm.leptonEff(name);
 		if (name == "electron" || name == "netrion" || name == "vibrino") desc += "+" + showNum(eff.sub(1).times(100)) + "%";
 		else if (name == "muon") desc += "^" + showNum(eff);
@@ -129,7 +129,7 @@ function updateTempHadrons() {
 	if (!tmp.elm.ferm.hadronName) tmp.elm.ferm.hadronName = function (noExp = false) {
 		let name = HADRON_NAMES[player.elementary.fermions.hadrons.type - 1];
 		let stacks = tmp.elm.ferm.hadronRewards
-		return capitalFirst(name) + (noExp ? "" : stacks.gt(1) ? "<sup>" + showNum(stacks) + "</sup>" : "");
+		return window.particleZh(name) + (noExp ? "" : stacks.gt(1) ? "<sup>" + showNum(stacks) + "</sup>" : "");
 	};
 	tmp.elm.ferm.hadronEff = function (name) {
 		let hpts = player.elementary.fermions.hadrons.amount;
@@ -148,7 +148,7 @@ function updateTempHadrons() {
 		else return new ExpantaNum(1);
 	};
 	if (!tmp.elm.ferm.hadronDesc) tmp.elm.ferm.hadronDesc = function (name) {
-		let desc = HADRON_DESCS[name] + "      Currently: ";
+		let desc = HADRON_DESCS[name] + "目前： ";
 		let eff = tmp.elm.ferm.hadronEff(name);
 		if (name == "meson") desc += "^" + showNum(eff);
 		else desc += showNum(eff) + "x";
